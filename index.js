@@ -3,6 +3,9 @@ import cors from 'cors'
 import { MongoClient } from "mongodb";
 import 'dotenv/config'
 
+
+//
+// app
 const app = express()
 const port = process.env.PORT || 5000;
 
