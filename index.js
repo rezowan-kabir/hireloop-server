@@ -1,6 +1,6 @@
 import express from 'express'
 import cors from 'cors'
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId } from "mongodb";
 import 'dotenv/config'
 
 
@@ -56,7 +56,22 @@ app.post('/jobs', async(req, res) =>{
 
 //Delete operation 
 
+app.delete("/jobs/:id", async (req, res) => {
+  const id = req.params.id;
 
+  if (!ObjectId.isValid(id)) {
+    return res.status(400).send({ message: "Invalid job ID" });
+  }
+
+  try {
+    const query = { _id: new ObjectId(id) };
+    const result = await jobs.deleteOne(query);
+    res.send(result);
+  } catch (err) {
+    console.error("Failed to delete job:", err);
+    res.status(500).send({ message: "Failed to delete job" });
+  }
+});
 
 
 app.listen(port,()=>{
